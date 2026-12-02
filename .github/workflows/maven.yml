@@ -6,6 +6,7 @@ name: Java CI with Maven
 on: [push, pull_request]
 
 permissions:
+  id-token: write
   contents: read
 
 jobs:
