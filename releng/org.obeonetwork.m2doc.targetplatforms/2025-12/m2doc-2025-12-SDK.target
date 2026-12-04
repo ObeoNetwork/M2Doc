@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <?pde?>
 <!-- generated with https://github.com/eclipse-cbi/targetplatform-dsl -->
-<target name="M2Doc 2025-12 Target Platform SDK" sequenceNumber="1793983415">
+<target name="M2Doc 2025-12 Target Platform SDK" sequenceNumber="1796306078">
   <locations>
     <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">
       <unit id="org.eclipse.license.feature.group" version="0.0.0"/>
@@ -39,6 +39,7 @@
       <unit id="org.eclipse.mylyn.wikitext.textile" version="4.9.0.v20250920-1858"/>
       <unit id="org.eclipse.mylyn.wikitext.tracwiki" version="4.9.0.v20250920-1858"/>
       <unit id="org.eclipse.mylyn.wikitext.twiki" version="4.9.0.v20250920-1858"/>
+      <unit id="org.apache.commons.commons-collections4" version="0.0.0"/>
       <repository id="Eclipse" location="https://download.eclipse.org/releases/2025-12"/>
     </location>
     <location includeMode="planner" includeAllPlatforms="false" includeSource="true" includeConfigurePhase="false" type="InstallableUnit">

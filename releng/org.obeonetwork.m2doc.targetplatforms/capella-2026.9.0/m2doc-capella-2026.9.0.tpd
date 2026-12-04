@@ -93,6 +93,7 @@ location Eclipse-2025-09 "https://download.eclipse.org/releases/2025-09/" {
 	org.eclipse.mylyn.wikitext.textile lazy
 	org.eclipse.mylyn.wikitext.tracwiki lazy
 	org.eclipse.mylyn.wikitext.twiki lazy
+	org.apache.commons.commons-collections4 lazy
 
 	// for testing purpose only
 	org.eclipse.uml2.feature.group lazy
@@ -149,7 +150,8 @@ location sirius "https://download.eclipse.org/sirius/updates/milestones/7.5.1rc2
 location Acceleo_4.2.3_AQL_8.1.3 "https://download.eclipse.org/acceleo/updates/releases/4.2/R202610061311/" {
 	org.eclipse.acceleo.query.source.feature.group lazy
 	org.eclipse.acceleo.query.feature.group lazy
-	org.eclipse.acceleo.query.ide.ui lazy
+	org.eclipse.acceleo.query.ui.feature.group lazy
+	org.eclipse.acceleo.query.ui.source.feature.group lazy
 	org.eclipse.acceleo.query.cdo.feature.group lazy
 	org.eclipse.acceleo.query.jdt.feature.group lazy
 	org.eclipse.acceleo.query.sirius.feature.group lazy
@@ -247,10 +249,4 @@ location CDO "https://download.eclipse.org/modeling/emf/cdo/drops/R20230307-0126
 location XText "https://download.eclipse.org/modeling/tmf/xtext/updates/releases/2.40.0/" {
 	// for testing purpose only
 	org.eclipse.xtext.sdk.feature.group [2.40.0,2.40.1)
-}
-
-location eclipse-2023-03 "https://download.eclipse.org/releases/2023-03" {
-	org.w3c.dom.svg lazy
-	org.w3c.dom.smil lazy
-	org.w3c.css.sac lazy
 }
