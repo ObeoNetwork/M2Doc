@@ -1,5 +1,5 @@
 /*******************************************************************************
- *  Copyright (c) 2017, 2025 Obeo. 
+ *  Copyright (c) 2017, 2026 Obeo.
  *  All rights reserved. This program and the accompanying materials
  *  are made available under the terms of the Eclipse Public License v2.0
  *  which accompanies this distribution, and is available at
@@ -28,6 +28,7 @@ import org.eclipse.core.runtime.IStatus;
 import org.eclipse.core.runtime.Status;
 import org.eclipse.emf.common.util.URI;
 import org.eclipse.emf.ecore.resource.ResourceSet;
+import org.eclipse.emf.ecore.resource.URIConverter;
 import org.eclipse.emf.ecore.resource.impl.ResourceSetImpl;
 import org.eclipse.jface.dialogs.MessageDialog;
 import org.eclipse.jface.viewers.ISelection;
@@ -202,20 +203,49 @@ public abstract class AbstractGenerationHandler extends AbstractHandler {
      * @throws IOException
      *             if the template can't be read
      * @return <code>true</code> if the generation should be launched, <code>false</code> otherwise
+     * @deprecated see {@link #checkM2DocVersion(Shell, String, Generation, URIConverter, Map)}
      */
     protected static boolean checkM2DocVersion(final Shell shell, final String dialogTitle, Generation gen)
             throws DocumentGenerationException, IOException {
-        boolean res = true;
-
         final Map<String, String> options = GenconfUtils.getOptions(gen);
         final ResourceSet resourceSetForModel = AQLUtils.createResourceSetForModels(new ArrayList<Exception>(), gen,
                 new ResourceSetImpl(), options);
+        try {
+            return checkM2DocVersion(shell, dialogTitle, gen, resourceSetForModel.getURIConverter(), options);
+        } finally {
+            AQLUtils.cleanResourceSetForModels(gen, resourceSetForModel);
+        }
+    }
+
+    /**
+     * Checks the template's M2Doc version using the caller's URI converter and asks for confirmation if needed.
+     *
+     * @param shell
+     *            the {@link Shell}
+     * @param dialogTitle
+     *            the dialog title
+     * @param gen
+     *            the {@link Generation}
+     * @param uriConverter
+     *            the {@link URIConverter} used to read the template
+     * @param options
+     *            the generation options
+     * @throws DocumentGenerationException
+     *             if the template isn't a valid .docx
+     * @throws IOException
+     *             if the template can't be read
+     * @return <code>true</code> if the generation should be launched, <code>false</code> otherwise
+     */
+    public static boolean checkM2DocVersion(final Shell shell, final String dialogTitle, Generation gen,
+            URIConverter uriConverter, Map<String, String> options) throws DocumentGenerationException, IOException {
+        boolean res = true;
+
         final String templateFilePath = gen.getTemplateFileName();
         if (templateFilePath != null && !templateFilePath.isEmpty()) {
             final URI templateURI = GenconfUtils.getResolvedURI(gen, URI.createURI(templateFilePath, false));
 
             final TemplateCustomProperties properties = POIServices.getInstance()
-                    .getTemplateCustomProperties(resourceSetForModel.getURIConverter(), templateURI);
+                    .getTemplateCustomProperties(uriConverter, templateURI);
             final boolean ignoreVersionCheck = Boolean.valueOf(options.get(M2DocUtils.IGNORE_VERSION_CHECK_OPTION));
             if (!ignoreVersionCheck && !M2DocUtils.VERSION.equals(properties.getM2DocVersion())) {
                 RunnableFuture<Boolean> runnable = new ConfirmRunnable(dialogTitle, properties, shell);
@@ -232,8 +262,6 @@ public abstract class AbstractGenerationHandler extends AbstractHandler {
             }
 
         }
-        AQLUtils.cleanResourceSetForModels(gen, resourceSetForModel);
-
         return res;
     }
 

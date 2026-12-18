@@ -96,7 +96,8 @@ public class GenerateHandler extends AbstractGenerationHandler {
             final ResourceSet resourceSetForModels = AQLUtils.createResourceSetForModels(exceptions, generation,
                     new ResourceSetImpl(), options);
             try {
-                final boolean generate = checkM2DocVersion(shell, M2_DOC_GENERATION, generation);
+                final boolean generate = checkM2DocVersion(shell, M2_DOC_GENERATION, generation,
+                        resourceSetForModels.getURIConverter(), options);
                 if (generate) {
                     final URI templateURI = GenconfUtils.getResolvedURI(generation,
                             URI.createURI(generation.getTemplateFileName(), false));

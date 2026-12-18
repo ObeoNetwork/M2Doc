@@ -92,12 +92,13 @@ public class ValidateHandler extends AbstractGenerationHandler {
                     "Generation configuration succesfully saved");
 
             try {
-                final boolean validate = checkM2DocVersion(shell, M2_DOC_VALIDATION, generation);
+                final List<Exception> exceptions = new ArrayList<Exception>();
+                final Map<String, String> options = GenconfUtils.getOptions(generation);
+                final ResourceSet resourceSetForModel = AQLUtils.createResourceSetForModels(exceptions, generation,
+                        new ResourceSetImpl(), options);
+                final boolean validate = checkM2DocVersion(shell, M2_DOC_VALIDATION, generation,
+                        resourceSetForModel.getURIConverter(), options);
                 if (validate) {
-                    final List<Exception> exceptions = new ArrayList<Exception>();
-                    final Map<String, String> options = GenconfUtils.getOptions(generation);
-                    final ResourceSet resourceSetForModel = AQLUtils.createResourceSetForModels(exceptions, generation,
-                            new ResourceSetImpl(), options);
                     try {
                         final URI templateURI = GenconfUtils.getResolvedURI(generation,
                                 URI.createURI(generation.getTemplateFileName(), false));
