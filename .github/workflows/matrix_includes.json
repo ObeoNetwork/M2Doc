@@ -11,7 +11,7 @@
   },
   {
     "java":"21",
-    "profile":"platform-capella-2026.9.0,tests,updatesites",
+    "profile":"platform-capella-2026.12.0,tests,updatesites",
     "tycho":"5.0.4"
   }
 ]
