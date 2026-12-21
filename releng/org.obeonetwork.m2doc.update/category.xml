@@ -63,6 +63,7 @@
    <feature id="org.eclipse.acceleo.query.ui" version="0.0.0"/>
    <feature id="org.eclipse.acceleo.query.ui.source" version="0.0.0"/>
    <feature id="org.eclipse.acceleo.query.sirius" version="0.0.0"/>
+   <feature id="org.eclipse.acceleo.query.cdo" version="0.0.0"/>
    <bundle id="org.antlr.runtime" version="0.0.0"/>
 
    <bundle id="org.jsoup" version="0.0.0"/>
